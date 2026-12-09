@@ -1,0 +1,187 @@
+.cm-find {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.cm-find__panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cm-find__controls {
+  display: grid;
+  gap: var(--cm-3);
+  padding: var(--cm-6) var(--cm-5) var(--cm-4);
+  border-bottom: 1px solid var(--cm-border);
+  background: var(--cm-bg);
+}
+.cm-find__title {
+  font-size: var(--cm-text-2xl);
+}
+.cm-find__near {
+  font-size: var(--cm-text-sm);
+  color: var(--cm-muted);
+}
+.cm-linkbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 700;
+  color: var(--cm-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cm-find__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--cm-2);
+  flex-wrap: wrap;
+}
+.cm-find__bar .is-on {
+  border-color: var(--cm-ink);
+}
+.cm-find__sort .cm-input {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 32px 0 12px;
+  border-radius: var(--cm-radius-pill);
+  font-size: var(--cm-text-sm);
+  font-weight: 600;
+}
+.cm-find__filters {
+  padding-top: var(--cm-2);
+}
+.cm-find__results {
+  padding: var(--cm-4) var(--cm-5) var(--cm-8);
+}
+.cm-find__count {
+  font-size: var(--cm-text-sm);
+  color: var(--cm-muted);
+  margin-bottom: var(--cm-3);
+  min-height: 1.5em;
+}
+.cm-find__count strong {
+  color: var(--cm-ink);
+}
+.cm-find__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--cm-3);
+}
+.cm-find__map {
+  position: relative;
+}
+.cm-find__peek {
+  position: absolute;
+  z-index: 500;
+  left: var(--cm-3);
+  right: var(--cm-3);
+  bottom: var(--cm-3);
+  max-width: 460px;
+  box-shadow: var(--cm-shadow-lg);
+  border-radius: var(--cm-radius-lg);
+}
+.cm-find__peek-close {
+  position: absolute;
+  z-index: 1;
+  top: -12px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--cm-border);
+  background: var(--cm-surface);
+  box-shadow: var(--cm-shadow);
+  cursor: pointer;
+}
+
+/* Mobile & tablet: list OR map */
+@media (max-width: 1023px) {
+  .cm-find--list .cm-find__map {
+    display: none;
+  }
+  .cm-find--map .cm-find__results {
+    display: none;
+  }
+  .cm-find--map .cm-find__map {
+    height: calc(100dvh - var(--cm-header-h) - 16px);
+    min-height: 420px;
+  }
+  .cm-find--map .cm-find__map .cm-map {
+    height: 100%;
+  }
+  .cm-find__title {
+    font-size: var(--cm-text-xl);
+  }
+  .cm-find__controls {
+    padding-top: var(--cm-5);
+  }
+  .cm-find--list .cm-find__results {
+    padding-bottom: 96px;
+  }
+  .cm-find__peek {
+    bottom: 76px;
+  }
+}
+
+.cm-find__viewtoggle {
+  position: fixed;
+  z-index: 800;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 var(--cm-5);
+  border: 0;
+  border-radius: var(--cm-radius-pill);
+  background: var(--cm-dark);
+  color: var(--cm-on-dark);
+  font-weight: 700;
+  font-size: var(--cm-text-sm);
+  box-shadow: var(--cm-shadow-lg);
+  cursor: pointer;
+}
+.cm-find__viewtoggle:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--cm-bg),
+    0 0 0 4px var(--cm-ink),
+    var(--cm-shadow-lg);
+}
+
+/* Desktop: list beside a sticky map */
+@media (min-width: 1024px) {
+  .cm-find {
+    grid-template-columns: minmax(400px, 480px) 1fr;
+    height: calc(100dvh - var(--cm-header-h));
+  }
+  .cm-find__panel {
+    border-right: 1px solid var(--cm-border);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .cm-find__controls {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .cm-find__viewtoggle {
+    display: none;
+  }
+  .cm-find__map,
+  .cm-find__map .cm-map {
+    height: 100%;
+  }
+  .cm-find__peek {
+    display: none;
+  }
+  .cm-card__show {
+    display: none;
+  }
+}

@@ -1,0 +1,65 @@
+/* ChargeMate design tokens — "Electric mobility, simplified." */
+:root {
+  /* Colour */
+  --cm-bg: #f6f7f2;
+  --cm-surface: #ffffff;
+  --cm-surface-2: #e9ede5;
+  --cm-surface-3: #dfe5d9;
+  --cm-ink: #202720;
+  --cm-ink-2: #3a4339;
+  --cm-muted: #5d665b; /* body-size muted text: 5.7:1 on --cm-bg */
+  --cm-subtle: #7c857a; /* large text, icons and decoration only */
+  --cm-border: #dde2d8;
+  --cm-border-strong: #c7cfc0;
+  --cm-dark: #1d2922;
+  --cm-dark-2: #26352c;
+  --cm-on-dark: #eef2e8;
+  --cm-on-dark-muted: #a9b5a6;
+  --cm-accent: #b6e847; /* fill only — always pair with --cm-ink text */
+  --cm-accent-hover: #a5d93a;
+  --cm-accent-soft: #eaf7c9;
+  --cm-accent-ink: #3d5a0a; /* accent-flavoured text on light surfaces */
+  --cm-info-soft: #e6eef5;
+  --cm-warn: #8a5a00;
+  --cm-warn-soft: #fbf0d6;
+  --cm-danger: #a3261b;
+  --cm-danger-soft: #fbe6e3;
+  --cm-success: #2f6b1f;
+
+  /* Type */
+  --cm-font: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cm-text-xs: 0.75rem;
+  --cm-text-sm: 0.875rem;
+  --cm-text-md: 1rem;
+  --cm-text-lg: 1.125rem;
+  --cm-text-xl: 1.375rem;
+  --cm-text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --cm-text-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+
+  /* Space (4px grid) */
+  --cm-1: 4px;
+  --cm-2: 8px;
+  --cm-3: 12px;
+  --cm-4: 16px;
+  --cm-5: 20px;
+  --cm-6: 24px;
+  --cm-8: 32px;
+  --cm-10: 40px;
+  --cm-12: 48px;
+  --cm-16: 64px;
+  --cm-20: 80px;
+
+  /* Shape & depth */
+  --cm-radius-sm: 8px;
+  --cm-radius: 12px;
+  --cm-radius-lg: 18px;
+  --cm-radius-pill: 999px;
+  --cm-shadow-sm: 0 1px 2px rgba(29, 41, 34, 0.06);
+  --cm-shadow: 0 1px 2px rgba(29, 41, 34, 0.05), 0 6px 20px -8px rgba(29, 41, 34, 0.14);
+  --cm-shadow-lg: 0 18px 50px -16px rgba(29, 41, 34, 0.28);
+
+  --cm-container: 1200px;
+  --cm-header-h: 64px;
+  --cm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cm-focus: 0 0 0 3px var(--cm-bg), 0 0 0 5px var(--cm-ink);
+}
