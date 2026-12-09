@@ -95,4 +95,6 @@ Tokens live in `src/styles/tokens.css`: background `#F6F7F2`, ink `#202720`, sec
 
 ## Deployment
 
+Vercel builds with the Node.js version in `package.json` → `engines.node` (`26.x`); Vercel has discontinued Node 20. Local development works on Node 18+ (npm may print an engine warning).
+
 Single-page app: the host must serve `index.html` for unknown paths. `public/_redirects` handles this on Netlify; configure the equivalent rewrite on other hosts.
