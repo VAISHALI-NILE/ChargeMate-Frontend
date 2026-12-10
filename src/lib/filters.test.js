@@ -46,3 +46,9 @@ test("filters round-trip through URL params", () => {
   const f = { q: "pune", connectors: ["CCS2", "Type 2"], speed: "fast", network: "NetA", open24: true, sort: "power" };
   expect(filtersFromParams(paramsFromFilters(f))).toEqual(f);
 });
+
+test("standard connectors come first, then others by how common they are", () => {
+  const mk = (id, types) => normalizeStation({ id, name: id, latitude: 1, longitude: 1, connectors: types.map((type) => ({ type })) });
+  const opts = filterOptions([mk("a", ["Type M", "CEE 3 Pin"]), mk("b", ["CEE 3 Pin", "Type 2"]), mk("c", ["CCS2"])]);
+  expect(opts.connectors).toEqual(["CCS2", "Type 2", "CEE 3 Pin", "Type M"]);
+});

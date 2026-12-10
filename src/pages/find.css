@@ -185,3 +185,21 @@
     display: none;
   }
 }
+.cm-find__more {
+  display: flex;
+  align-items: center;
+  gap: var(--cm-3);
+  flex-wrap: wrap;
+  margin-top: var(--cm-4);
+  font-size: var(--cm-text-sm);
+  color: var(--cm-muted);
+}
+.cm-find__credit {
+  margin: var(--cm-5) 0 var(--cm-2);
+  font-size: var(--cm-text-xs);
+  color: var(--cm-muted);
+}
+.cm-find__credit a {
+  color: inherit;
+  text-underline-offset: 2px;
+}

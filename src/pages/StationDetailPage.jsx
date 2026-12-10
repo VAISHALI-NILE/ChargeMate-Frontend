@@ -15,12 +15,14 @@ import {
   CheckCircle2,
   XCircle,
   Car,
+  DoorOpen,
+  Database,
 } from "lucide-react";
 import { useStations } from "../context/StationsContext";
 import { usePreferences } from "../context/PreferencesContext";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { CONNECTORS, currentFor, formatKw, speedLabel } from "../lib/charging";
-import { directionsUrl, distanceKm, formatDistance } from "../lib/geo";
+import { directionsUrl, distanceKm, formatDistance, fullAddress } from "../lib/geo";
 import PowerMeter from "../components/stations/PowerMeter";
 import SaveButton from "../components/stations/SaveButton";
 import LazyStationMap from "../components/stations/LazyStationMap";
@@ -29,6 +31,37 @@ import Button from "../components/ui/Button";
 import { EmptyState, NotProvided, Skeleton } from "../components/ui/Feedback";
 import { StationsLoadError } from "./FindStationsPage";
 import "./detail.css";
+
+const formatDate = (iso) =>
+  new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+/** Credits the dataset a station came from, as its licence requires, and links back to it. */
+function SourcePanel({ source }) {
+  return (
+    <section className="cm-panel cm-source" aria-labelledby="source-h">
+      <h2 id="source-h">
+        <Database size={18} aria-hidden="true" /> Where this information comes from
+      </h2>
+      <p>
+        {source.isOpenChargeMap ? (
+          <>
+            Listed on <a href="https://openchargemap.org" target="_blank" rel="noopener noreferrer">Open Charge Map</a>
+            {source.provider !== "Open Charge Map" && <> by {source.provider}</>}.
+          </>
+        ) : (
+          <>Provided by {source.provider}.</>
+        )}{" "}
+        {source.license && <span className="cm-source__license">{source.license}.</span>}
+      </p>
+      {source.verifiedAt && <p className="cm-panel__empty">Last confirmed by the source on {formatDate(source.verifiedAt)}. This is not a live status.</p>}
+      {source.url && (
+        <a href={source.url} target="_blank" rel="noopener noreferrer" className="cm-panel__link">
+          {source.isOpenChargeMap ? "View or correct this station on Open Charge Map" : "View the original record"}
+        </a>
+      )}
+    </section>
+  );
+}
 
 function CopyLinkButton() {
   const [state, setState] = useState("idle");
@@ -135,7 +168,7 @@ export default function StationDetailPage() {
     );
   }
 
-  const address = [station.address, station.city].filter(Boolean).join(", ");
+  const address = fullAddress(station);
   const totalPoints = station.connectors.reduce((n, c) => n + (c.count || 0), 0);
 
   return (
@@ -222,8 +255,7 @@ export default function StationDetailPage() {
               </div>
             ) : (
               <p className="cm-panel__empty">
-                The operator hasn't provided connector details for this station. Call ahead or check on arrival before relying on
-                it.
+                Connector details aren't listed for this station. Call ahead or check on arrival before relying on it.
               </p>
             )}
             <Link to="/how-to-charge#connectors" className="cm-panel__link">
@@ -238,14 +270,22 @@ export default function StationDetailPage() {
                 <dt>
                   <IndianRupee size={16} aria-hidden="true" /> Pricing
                 </dt>
-                <dd>{station.pricing || <NotProvided>Not provided by the operator</NotProvided>}</dd>
+                <dd>{station.pricing || <NotProvided>Not listed</NotProvided>}</dd>
               </div>
               <div>
                 <dt>
                   <Clock size={16} aria-hidden="true" /> Opening hours
                 </dt>
-                <dd>{station.hours || <NotProvided>Not provided by the operator</NotProvided>}</dd>
+                <dd>{station.hours || <NotProvided>Not listed</NotProvided>}</dd>
               </div>
+              {station.access && (
+                <div>
+                  <dt>
+                    <DoorOpen size={16} aria-hidden="true" /> Access
+                  </dt>
+                  <dd>{station.access}</dd>
+                </div>
+              )}
               <div>
                 <dt>Amenities</dt>
                 <dd>
@@ -303,6 +343,8 @@ export default function StationDetailPage() {
               </div>
             </dl>
           </section>
+
+          {station.source && <SourcePanel source={station.source} />}
         </div>
 
         <aside className="cm-detail__aside">

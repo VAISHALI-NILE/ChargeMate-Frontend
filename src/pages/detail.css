@@ -293,3 +293,19 @@
   font-size: var(--cm-text-xs);
   color: var(--cm-muted);
 }
+
+.cm-source h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cm-source p {
+  margin: 0 0 var(--cm-2);
+}
+.cm-source a:not(.cm-panel__link) {
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+.cm-source__license {
+  color: var(--cm-muted);
+}

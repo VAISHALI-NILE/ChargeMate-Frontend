@@ -34,8 +34,13 @@ export default function AboutPage() {
         <section className="cm-about-card">
           <h2>How we handle data</h2>
           <p>
-            Station details come from operators and hosts. When something isn't provided — like pricing or opening hours — we say
-            so rather than guess. ChargeMate doesn't show live charger availability.
+            Most stations come from{" "}
+            <a href="https://openchargemap.org" target="_blank" rel="noopener noreferrer">
+              Open Charge Map
+            </a>
+            , a free, community-maintained registry, used under CC BY 4.0. Others are submitted by hosts and checked before they
+            appear. We refresh the open data daily and leave out stations reported as not working. When something isn't listed
+            — like pricing or opening hours — we say so rather than guess. ChargeMate doesn't show live charger availability.
           </p>
         </section>
       </div>

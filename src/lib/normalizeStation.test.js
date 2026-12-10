@@ -59,3 +59,21 @@ test("is idempotent for already-normalized stations", () => {
 test("treats a zero rating as no rating", () => {
   expect(normalizeStation({ name: "x", totalScore: 0 }).rating).toBeNull();
 });
+
+test("keeps source attribution and access, and drops unsafe source links", () => {
+  const s = normalizeStation({
+    id: "x",
+    name: "X",
+    access: "Public - Membership Required",
+    source: {
+      provider: "Open Charge Map Contributors",
+      license: "CC BY 4.0",
+      url: "https://openchargemap.org/site/poi/details/1",
+      verifiedAt: "2026-04-08T15:12:00.000Z",
+    },
+  });
+  expect(s.access).toBe("Public - Membership Required");
+  expect(s.source).toMatchObject({ provider: "Open Charge Map Contributors", isOpenChargeMap: true });
+  expect(normalizeStation({ source: { provider: "P", url: "http://insecure.example" } }).source.url).toBe(null);
+  expect(normalizeStation({ name: "Y" }).source).toBe(null);
+});

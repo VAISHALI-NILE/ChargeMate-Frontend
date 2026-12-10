@@ -60,7 +60,18 @@ export default function SiteFooter() {
         </nav>
       </div>
       <div className="cm-container cm-footer__legal">
-        <p>© {new Date().getFullYear()} ChargeMate. Station details come from operators and hosts — confirm before you travel.</p>
+        <p>© {new Date().getFullYear()} ChargeMate. Station details come from hosts and open data — confirm before you travel.</p>
+        <p>
+          Includes station data from{" "}
+          <a href="https://openchargemap.org" target="_blank" rel="noopener noreferrer">
+            Open Charge Map
+          </a>{" "}
+          contributors, licensed under{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>
+          .
+        </p>
       </div>
     </footer>
   );

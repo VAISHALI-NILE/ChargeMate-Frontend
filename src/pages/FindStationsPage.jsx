@@ -23,6 +23,8 @@ import { Alert, EmptyState } from "../components/ui/Feedback";
 import "./find.css";
 
 const WIDE = "(min-width: 1024px)";
+// Cards rendered at a time; the map always shows every result.
+const PAGE_SIZE = 40;
 const isWide = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(WIDE).matches;
 
 export function StationsLoadError({ error, onRetry, onDemo }) {
@@ -89,6 +91,10 @@ export default function FindStationsPage() {
   const options = useMemo(() => filterOptions(stations), [stations]);
   const results = useMemo(() => applyFilters(stations, filters, origin), [stations, filters, origin]);
   const resultStations = useMemo(() => results.map((r) => r.station), [results]);
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  useEffect(() => setLimit(PAGE_SIZE), [results]);
+  const visible = results.slice(0, limit);
+  const hasOpenData = useMemo(() => stations.some((s) => s.source && s.source.isOpenChargeMap), [stations]);
   const count = activeFilterCount(filters);
   const fromSearch = params.toString() ? `?${params.toString()}` : "";
 
@@ -105,8 +111,13 @@ export default function FindStationsPage() {
 
   const selectFromMap = (id) => {
     setSelectedId(id);
-    const el = document.getElementById(`station-${id}`);
-    if (el && view === "list") el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // Make sure the card exists before scrolling to it.
+    const index = results.findIndex((r) => r.station.id === id);
+    if (index >= limit) setLimit(Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE);
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`station-${id}`);
+      if (el && view === "list") el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   };
 
   const selectFromList = (id) => {
@@ -238,7 +249,7 @@ export default function FindStationsPage() {
 
           {status === "ready" && results.length > 0 && (
             <ol className="cm-find__list" aria-label="Charging stations">
-              {results.map(({ station, distance }) => (
+              {visible.map(({ station, distance }) => (
                 <li key={station.id}>
                   <StationCard
                     station={station}
@@ -252,6 +263,27 @@ export default function FindStationsPage() {
                 </li>
               ))}
             </ol>
+          )}
+
+          {status === "ready" && results.length > limit && (
+            <div className="cm-find__more">
+              <Button variant="secondary" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
+                Show more stations
+              </Button>
+              <span className="cm-num">
+                Showing {limit} of {results.length}
+              </span>
+            </div>
+          )}
+
+          {status === "ready" && hasOpenData && (
+            <p className="cm-find__credit">
+              Station data from{" "}
+              <a href="https://openchargemap.org" target="_blank" rel="noopener noreferrer">
+                Open Charge Map
+              </a>{" "}
+              contributors (CC BY 4.0) and ChargeMate hosts. Statuses are not live.
+            </p>
           )}
         </div>
       </section>

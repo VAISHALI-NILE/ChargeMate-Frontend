@@ -5,7 +5,7 @@ import PowerMeter from "./PowerMeter";
 import ConnectorChips from "./ConnectorChips";
 import SaveButton from "./SaveButton";
 import Badge from "../ui/Badge";
-import { directionsUrl, formatDistance } from "../../lib/geo";
+import { directionsUrl, formatDistance, fullAddress } from "../../lib/geo";
 
 /**
  * Station summary used in lists. Hover/focus highlights the station on the map;
@@ -21,7 +21,7 @@ export default function StationCard({
   fromSearch,
   compact = false,
 }) {
-  const address = [station.address, station.city].filter(Boolean).join(", ");
+  const address = fullAddress(station);
   return (
     <article
       className={`cm-card ${selected ? "is-selected" : ""} ${compact ? "cm-card--compact" : ""}`}
