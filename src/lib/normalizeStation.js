@@ -15,6 +15,21 @@ const toNumber = (v) => {
   return Number.isFinite(n) ? n : null;
 };
 
+const SAFE_URL = /^https:\/\//i;
+
+/** Attribution for records that came from another dataset, e.g. Open Charge Map. */
+function normalizeSource(s) {
+  if (!s || typeof s !== "object" || !pick(s.provider)) return null;
+  const verified = s.verifiedAt && !Number.isNaN(Date.parse(s.verifiedAt)) ? s.verifiedAt : null;
+  return {
+    provider: String(s.provider),
+    license: pick(s.license),
+    url: SAFE_URL.test(s.url || "") ? s.url : null,
+    verifiedAt: verified,
+    isOpenChargeMap: /openchargemap\.org/i.test(s.url || ""),
+  };
+}
+
 export function normalizeStation(raw, { demo = false } = {}) {
   const d = raw || {};
   const coords = d.coordinates || {};
@@ -49,6 +64,8 @@ export function normalizeStation(raw, { demo = false } = {}) {
     image: pick(d.image, d.Featured_Image),
     mapsUrl: pick(d.mapsUrl, typeof d.Location === "string" && /^https?:/i.test(d.Location) ? d.Location : null),
     rating: score !== null && score > 0 ? { score, count: reviews } : null,
+    access: pick(d.access),
+    source: normalizeSource(d.source),
     demo: Boolean(demo || d.demo),
   };
 }

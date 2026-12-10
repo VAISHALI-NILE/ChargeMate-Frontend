@@ -24,6 +24,8 @@ More screens: [`docs/screenshots`](docs/screenshots). Audit and change log: [`do
 
 The app loads stations from the ChargeMate API (`ChargeMate-backend`). It calls `GET /api/stations` and automatically falls back to the legacy `GET /Backend/test/stations` route for backends that haven't been redeployed.
 
+Most live stations come from [Open Charge Map](https://openchargemap.org), imported by the backend, under **CC BY 4.0**. That licence requires credit, so the footer, the stations list and each imported station's page credit Open Charge Map, and station pages link back to the original record. Open Charge Map statuses are not live and are never shown as availability; missing values show as "Not listed".
+
 **Demo mode** shows *fictional* sample stations (`src/data/demo-stations.json`, mirrored from the backend). It is always labelled with a banner and "Sample data" badges, and contains no live availability. Demo mode is used when:
 
 1. `REACT_APP_DATA_MODE=demo` is set, or

@@ -260,3 +260,11 @@
     display: inline;
   }
 }
+.cm-footer__legal p {
+  margin: 0 0 4px;
+}
+.cm-footer__legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

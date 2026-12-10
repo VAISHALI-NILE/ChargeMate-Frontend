@@ -25,3 +25,12 @@ export function directionsUrl(station) {
   const query = [station.name, station.address, station.city].filter(Boolean).join(", ");
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
+
+/** Address plus city, without repeating the city when the address already ends with it. */
+export function fullAddress(station) {
+  const { address, city } = station;
+  if (!address) return city || null;
+  if (!city) return address;
+  const escaped = city.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[\\s,])${escaped}([\\s,]|$)`, "i").test(address) ? address : `${address}, ${city}`;
+}

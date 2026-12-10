@@ -1,4 +1,4 @@
-import { SPEEDS, is24h } from "./charging";
+import { CONNECTOR_TYPES, SPEEDS, is24h } from "./charging";
 import { distanceKm } from "./geo";
 
 export const EMPTY_FILTERS = { q: "", connectors: [], speed: "", network: "", open24: false, sort: "relevance" };
@@ -41,16 +41,22 @@ export function applyFilters(stations, filters, origin = null) {
 export const activeFilterCount = (f) =>
   (f.connectors?.length || 0) + (f.speed ? 1 : 0) + (f.network ? 1 : 0) + (f.open24 ? 1 : 0);
 
-/** Distinct values for filter controls, sorted, so we only offer options the data supports. */
+/**
+ * Distinct values for filter controls, so we only offer options the data supports.
+ * Connectors: the standard types in guide order, then any others by how many stations have them.
+ */
 export function filterOptions(stations) {
-  const connectors = new Set();
+  const connectors = new Map();
   const networks = new Set();
   stations.forEach((s) => {
-    s.connectors.forEach((c) => connectors.add(c.type));
+    new Set(s.connectors.map((c) => c.type)).forEach((t) => connectors.set(t, (connectors.get(t) || 0) + 1));
     if (s.network) networks.add(s.network);
   });
+  const rank = (t) => (CONNECTOR_TYPES.includes(t) ? CONNECTOR_TYPES.indexOf(t) : CONNECTOR_TYPES.length);
   return {
-    connectors: [...connectors].sort(),
+    connectors: [...connectors.keys()].sort(
+      (a, b) => rank(a) - rank(b) || connectors.get(b) - connectors.get(a) || a.localeCompare(b),
+    ),
     networks: [...networks].sort(),
     hasPower: stations.some((s) => s.maxPowerKw !== null),
     hasHours: stations.some((s) => is24h(s.hours)),

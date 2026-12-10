@@ -141,8 +141,35 @@ describe("station details", () => {
     mockStationsApi();
     renderApp("/stations/s3");
     expect(await screen.findByRole("heading", { level: 1, name: "Gamma Legacy Point" })).toBeInTheDocument();
-    expect(screen.getAllByText("Not provided by the operator")).toHaveLength(2);
-    expect(screen.getByText(/hasn't provided connector details/i)).toBeInTheDocument();
+    expect(screen.getAllByText("Not listed")).toHaveLength(2);
+    expect(screen.getByText(/connector details aren't listed/i)).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /where this information comes from/i })).not.toBeInTheDocument();
+  });
+
+  test("credits Open Charge Map and links back to the record", async () => {
+    const withSource = STATIONS.map((st) =>
+      st.id === "s2"
+        ? {
+            ...st,
+            access: "Public - Membership Required",
+            source: {
+              provider: "Open Charge Map Contributors",
+              license: "Licensed under CC BY 4.0",
+              url: "https://openchargemap.org/site/poi/details/7",
+              verifiedAt: "2026-04-08T15:12:00.000Z",
+            },
+          }
+        : st,
+    );
+    mockStationsApi(withSource);
+    renderApp("/stations/s2");
+    expect(await screen.findByRole("heading", { name: /where this information comes from/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /view or correct this station on open charge map/i })).toHaveAttribute(
+      "href",
+      "https://openchargemap.org/site/poi/details/7",
+    );
+    expect(screen.getByText("Public - Membership Required")).toBeInTheDocument();
+    expect(screen.getByText(/this is not a live status/i)).toBeInTheDocument();
   });
 
   test("handles unknown stations", async () => {
